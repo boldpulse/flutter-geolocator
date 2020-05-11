@@ -201,3 +201,4 @@ If you would like to contribute to the plugin (e.g. by improving the documentati
 ## Author
 
 This Geolocator plugin for Flutter is developed by [Baseflow](https://baseflow.com). You can contact us at <hello@baseflow.com>
+
