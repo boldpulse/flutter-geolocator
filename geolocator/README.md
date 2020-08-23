@@ -13,13 +13,17 @@ A Flutter geolocation plugin which provides easy access to platform specific loc
 * Calculate the distance (in meters) between two geocoordinates;
 * Calculate the bearing between two geocoordinates;
 
+> **IMPORTANT:**
+>
+> Starting from version 6.0.0 the geocoding features (`placemarkFromAddress` and `placemarkFromCoordinates`) are no longer part of the geolocator plugin. We have moved these features to their own plugin: [geocoding](https://pub.dev/packages/geocoding). This new plugin is an improved version of the old methods.
+
 ## Usage
 
 To use this plugin, add `geolocator` as a [dependency in your pubspec.yaml file](https://flutter.io/platform-plugins/). For example:
 
 ```yaml
 dependencies:
-  geolocator: ^6.0.0
+  geolocator: ^6.0.0-rc.2
 ```
 
 <details>
