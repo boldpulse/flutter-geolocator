@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:mockito/mockito.dart';
-import 'package:geolocator/geolocator.dart' as geolocator;
-import 'package:geolocator_platform_interface/geolocator_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 Position get mockPosition => Position(
@@ -24,59 +23,59 @@ void main() {
     });
 
     test('checkPermission', () async {
-      final permission = await geolocator.checkPermission();
+      final permission = await Geolocator.checkPermission();
 
-      expect(permission, geolocator.LocationPermission.whileInUse);
+      expect(permission, LocationPermission.whileInUse);
     });
 
     test('requestPermission', () async {
-      final permission = await geolocator.requestPermission();
+      final permission = await Geolocator.requestPermission();
 
-      expect(permission, geolocator.LocationPermission.whileInUse);
+      expect(permission, LocationPermission.whileInUse);
     });
 
     test('isLocationServiceEnabled', () async {
       final isLocationServiceEnabled =
-          await geolocator.isLocationServiceEnabled();
+          await Geolocator.isLocationServiceEnabled();
 
       expect(isLocationServiceEnabled, true);
     });
 
     test('getLastKnownPosition', () async {
-      final position = await geolocator.getLastKnownPosition();
+      final position = await Geolocator.getLastKnownPosition();
 
       expect(position, mockPosition);
     });
 
     test('getCurrentPosition', () async {
-      final position = await geolocator.getCurrentPosition();
+      final position = await Geolocator.getCurrentPosition();
 
       expect(position, mockPosition);
     });
 
     test('getPositionStream', () async {
-      final position = await geolocator.getPositionStream();
+      final position = await Geolocator.getPositionStream();
 
       expect(position, emitsInOrder([emits(mockPosition), emitsDone]));
     });
 
     test('openAppSettings', () async {
-      final hasOpened = await geolocator.openAppSettings();
+      final hasOpened = await Geolocator.openAppSettings();
       expect(hasOpened, true);
     });
 
     test('openLocationSettings', () async {
-      final hasOpened = await geolocator.openLocationSettings();
+      final hasOpened = await Geolocator.openLocationSettings();
       expect(hasOpened, true);
     });
 
     test('distanceBetween', () async {
-      final distance = await geolocator.distanceBetween(0, 0, 0, 0);
+      final distance = await Geolocator.distanceBetween(0, 0, 0, 0);
       expect(distance, 42);
     });
 
     test('bearingBetween', () async {
-      final bearing = await geolocator.bearingBetween(0, 0, 0, 0);
+      final bearing = await Geolocator.bearingBetween(0, 0, 0, 0);
       expect(bearing, 42);
     });
   });
@@ -89,33 +88,33 @@ class MockGeolocatorPlatform extends Mock
     implements
         GeolocatorPlatform {
   @override
-  Future<geolocator.LocationPermission> checkPermission() =>
-      Future.value(geolocator.LocationPermission.whileInUse);
+  Future<LocationPermission> checkPermission() =>
+      Future.value(LocationPermission.whileInUse);
 
   @override
-  Future<geolocator.LocationPermission> requestPermission() =>
-      Future.value(geolocator.LocationPermission.whileInUse);
+  Future<LocationPermission> requestPermission() =>
+      Future.value(LocationPermission.whileInUse);
 
   @override
   Future<bool> isLocationServiceEnabled() => Future.value(true);
 
   @override
-  Future<geolocator.Position> getLastKnownPosition({
+  Future<Position> getLastKnownPosition({
     bool forceAndroidLocationManager = false,
   }) =>
       Future.value(mockPosition);
 
   @override
-  Future<geolocator.Position> getCurrentPosition({
-    geolocator.LocationAccuracy desiredAccuracy = LocationAccuracy.best,
+  Future<Position> getCurrentPosition({
+    LocationAccuracy desiredAccuracy = LocationAccuracy.best,
     bool forceAndroidLocationManager = false,
     Duration timeLimit,
   }) =>
       Future.value(mockPosition);
 
   @override
-  Stream<geolocator.Position> getPositionStream({
-    geolocator.LocationAccuracy desiredAccuracy = LocationAccuracy.best,
+  Stream<Position> getPositionStream({
+    LocationAccuracy desiredAccuracy = LocationAccuracy.best,
     int distanceFilter = 0,
     bool forceAndroidLocationManager = false,
     int timeInterval = 0,
